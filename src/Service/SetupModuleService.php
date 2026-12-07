@@ -269,6 +269,20 @@ class SetupModuleService {
    * Automatically apply the Tripal Layouts and tweak as needed.
    */
   public function applyLayout() {
+    $this->applyResearchExperimentLayout();
+    $this->applyTrialLayout();
+
+    // Research Study.
+    $bundle = 'research_study';
+    $research_study = $this->entityTypeManager->getStorage('tripal_entity_type')->load($bundle);
+    $controller = new TripalEntityUILayoutController();
+    $controller->applyFormLayout($research_study);
+  }
+
+  /**
+   * Apply Layout tweaks to the Research Experiment content type.
+   */
+  protected function applyResearchExperimentLayout() {
     $bundle = 'research_experiment';
     $research_experiment = $this->entityTypeManager->getStorage('tripal_entity_type')->load($bundle);
 
@@ -335,13 +349,60 @@ class SetupModuleService {
 
     // -- Finally save it.
     $display->save();
+  }
 
-    // Load Tripal Entity Type research_study bundle.
-    $bundle = 'research_study';
-    $research_study = $this->entityTypeManager->getStorage('tripal_entity_type')->load($bundle);
+  /**
+   * Apply Layout tweaks to the Trial content type.
+   */
+  protected function applyTrialLayout() {
+    $bundle = 'trial';
+    $trial = $this->entityTypeManager->getStorage('tripal_entity_type')->load($bundle);
 
-    // Automatically apply to form layout.
-    $controller->applyFormLayout($research_study);
+    // Automatically apply both layouts.
+    $controller = new TripalEntityUILayoutController();
+    $controller->applyViewLayout($trial);
+    $controller->applyFormLayout($trial);
+
+    // Now modify the form display.
+    $config_entity_storage = $this->entityTypeManager->getStorage('entity_form_display');
+    $display = $config_entity_storage->load('tripal_entity.' . $bundle . '.default');
+
+    // -- Set a number of properties to use the "Short Text" widget.
+    $property_fields = [
+      'trial_breeding_program',
+      'trial_stage',
+      'trial_reps',
+      'trial_seedingrate',
+      'trial_germcollection',
+      'trial_site_locations',
+      'trial_timepoints',
+    ];
+    foreach ($property_fields as $component_name) {
+      $options = $display->getComponent($component_name);
+      $options['type'] = 'chado_property_string_widget_default';
+      $options['settings'] = [];
+      $display->setComponent($component_name, $options);
+    }
+
+    // -- Set a number of properties to be smaller with no format toolbar.
+    $property_fields = ['trial_objectives', 'trial_seedsource', 'trial_checks'];
+    foreach ($property_fields as $component_name) {
+      $options = $display->getComponent($component_name);
+      $options['settings']['filter_format'] = 'plain_text';
+      $options['settings']['num_rows'] = 2;
+      $display->setComponent($component_name, $options);
+    }
+
+    // -- Expand rows for a few longer description fields.
+    $fields = ['trial_design'];
+    foreach ($fields as $component_name) {
+      $options = $display->getComponent($component_name);
+      $options['settings']['num_rows'] = 6;
+      $display->setComponent($component_name, $options);
+    }
+
+    // -- Finally save it.
+    $display->save();
   }
 
   /**

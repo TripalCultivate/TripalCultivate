@@ -1847,3 +1847,461 @@ fields:
             default:
               region: content
               weight: 50
+
+################################################################################
+## Breeding Trial ##
+## Chado Table: project
+## Required Columns: name (varchar 255)
+## Optional columns: description (text)
+## Related: projectprop, project_pub, project_relationship
+##          array_project, nd_experiment_project, project_analysis, project_contact, project_dbxref, project_feature, project_stock
+
+### -------------------------------------------------------------------------
+## CORE METADATA
+###
+
+    -   name: 'trial_name'
+        content_type: 'trial'
+        label: 'Name'
+        type: 'chado_string_type_default'
+        description: 'The full name of the trial. Be as conscise as possible while maintaining uniqueness within your breeding program.'
+        cardinality: 1
+        required: true
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                base_column: 'name'
+            max_length: 255
+        settings:
+            termIdSpace: 'schema'
+            termAccession: 'name'
+        display:
+          view:
+            default:
+              region: 'hidden'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'experiment_type'
+        content_type: 'trial'
+        label: 'Type'
+        type: 'chado_additional_type_type_default'
+        description: 'The type of project. This is fixed for a single content type but is needed in the underlying data storage.'
+        cardinality: 1
+        required: true
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                type_table: 'project'
+                type_column: 'type_id'
+        settings:
+            termIdSpace: 'rdfs'
+            termAccession: 'type'
+            fixed_value: 'SIO:000994'
+        display:
+          view:
+            default:
+              region: 'hidden'
+          form:
+            default:
+              region: 'content'
+              weight: 3
+
+    -   name: 'trial_stage'
+        content_type: 'trial'
+        label: 'Trial Stage'
+        type: 'chado_property_type_default'
+        description: 'The stage of the breeding program represented by this trial, indicating the level of advancement of the germplasm being evaluated. (e.g. Preliminary, Advanced, Registrational, Regional).'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'PBO'
+            termAccession: '0002133'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'above'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_breeding_program'
+        content_type: 'trial'
+        label: 'Breeding Program'
+        type: 'chado_property_type_default'
+        description: 'The breeding program that this trial is part of. If your program is not in the list, please contact the site curator to have it added.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'PBO'
+            termAccession: '0001895'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'above'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_breeder'
+        content_type: 'trial'
+        label: 'Breeder'
+        type: 'chado_contact_by_role_type_default'
+        description: 'The breeder who is in charge of this trial.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                linker_table: 'project_contact'
+                linker_fkey_column: 'contact_id'
+        settings:
+            termIdSpace: 'PBO'
+            termAccession: '0000059'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_datacollector'
+        content_type: 'trial'
+        label: 'Data Collector'
+        type: 'chado_contact_by_role_type_default'
+        description: 'The researcher(s) and/or staff who are collecting the data. This includes anyone recording measurements/data (e.g. field staff taking flowering time notes, lab technican measuring gene expression).'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                linker_table: 'project_contact'
+                linker_fkey_column: 'contact_id'
+        settings:
+            termIdSpace: 'AGRO'
+            termAccession: '00000379'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_objectives'
+        content_type: 'trial'
+        label: 'Objectives'
+        type: 'chado_property_type_default'
+        description: 'The purpose of this trial. This can be as simple as "Evaluate the performance of 2026 candidate lines for variety registration", "Screen breeding material for resistance to Fusarium head blight" or "Identify high-yielding lines adapted to the Brown Soil Zone".'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'SIO'
+            termAccession: '000337'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'above'
+          form:
+            default:
+              region: 'content'
+
+    # -   name: 'trial_description'
+    #     content_type: 'trial'
+    #     label: 'Trial Notes'
+    #     type: 'chado_text_type_default'
+    #     description: 'Include any additional details or notes about this Trial that you want to keep track of.'
+    #     cardinality: 1
+    #     required: false
+    #     storage_settings:
+    #         storage_plugin_id: 'chado_storage'
+    #         storage_plugin_settings:
+    #             base_table: 'project'
+    #             base_column: 'description'
+    #     settings:
+    #         termIdSpace: 'schema'
+    #         termAccession: 'description'
+    #     display:
+    #       view:
+    #         default:
+    #           region: 'content'
+    #           label: 'hidden'
+    #       form:
+    #         default:
+    #           region: 'content'
+
+### -------------------------------------------------------------------------
+## GERMPLASM
+###
+
+    -   name: 'trial_organism'
+        content_type: 'trial'
+        label: 'Germplasm Species'
+        type: 'project_genus'
+        description: 'The species of the germplasm being evaluated in this trial.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'TAXRANK'
+            termAccession: '0000005'
+            genus_term: 'genus (TAXRANK:0000005)'
+            sciname_term: 'scientific name (NCBITaxon:scientific_name)'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'hidden'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_germcollection'
+        content_type: 'trial'
+        label: 'Germplasm Collection'
+        type: 'chado_property_type_default'
+        description: 'The official name of the collection of germplasm used in this experiment (e.g. 2024 Variety Candidates).'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'OBI'
+            termAccession: '0002076'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_seedsource'
+        content_type: 'trial'
+        label: 'Seed Source'
+        type: 'chado_property_type_default'
+        description: 'Notes on where the seed should be obtained for the trial. Be as specific as possible. For multiple seed sources, click the "add another item" button and indicate which lines should be obtained from each source.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'NCIT'
+            termAccession: 'C25683'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_checks'
+        content_type: 'trial'
+        label: 'Checks'
+        type: 'chado_property_type_default'
+        description: 'Indicate the lines which should be used as checks in this trial.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'AFO'
+            termAccession: 'p2063'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
+
+### -------------------------------------------------------------------------
+## TRIAL DESIGN
+###
+
+    -   name: 'trial_site_locations'
+        content_type: 'trial'
+        label: 'Site Locations'
+        type: 'chado_property_type_default'
+        description: 'Each location where the trial was carried out. Use the "Add another item" to indicate more than one growing location.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'AGRO'
+            termAccession: '00000360'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_timepoints'
+        content_type: 'trial'
+        label: 'Timepoints'
+        type: 'chado_property_type_default'
+        description: 'The year and season that the trial was planted (e.g. Summer2026). Use the "Add another item" to indicate more than one growing season.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'EFO'
+            termAccession: '0000724'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_reps'
+        content_type: 'trial'
+        label: 'Replicates'
+        type: 'chado_property_type_default'
+        description: 'The number of replicates per line per site-year included in the trial. Additional details can be recorded under "Trial Design".'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'NCIT'
+            termAccession: 'C28038'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_seedingrate'
+        content_type: 'trial'
+        label: 'Seeding Rate'
+        type: 'chado_property_type_default'
+        description: 'Include both the rate and the units. For trials with variable seeding rates, enter the target or standard rate here (if applicable) and provide additional details under Special Instructions.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'AFO'
+            termAccession: 'p3309'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_design'
+        content_type: 'trial'
+        label: 'Trial Design'
+        type: 'chado_property_type_default'
+        description: 'Describe the experimental design of your trial. For trials where disease screening is being done, also indicate the disease checks here.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'PROCO'
+            termAccession: '0000276'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'above'
+          form:
+            default:
+              region: 'content'
+
+    -   name: 'trial_instructions'
+        content_type: 'trial'
+        label: 'Special Instructions'
+        type: 'chado_property_type_default'
+        description: 'Include any special instructions to the field/lab crew(s) regarding this trial. For example, any details about variable seeding rates, or genetic markers to run.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'AFO'
+            termAccession: 'p9583'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'above'
+          form:
+            default:
+              region: 'content'

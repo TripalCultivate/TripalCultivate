@@ -50,3 +50,15 @@ content_types:
             chado_base_table: project
             bundle_type_table: project
             bundle_type_column: type_id
+
+    -   label: Trial
+        term: 'AGRO:00000370'
+        help_text: Use to describe a trial designed to evaluate performance or screen breeding material.
+        category: Research Management
+        id: trial
+        title_format: "[trial_name]"
+        url_format: "trial/[trial_name]"
+        settings:
+            chado_base_table: project
+            bundle_type_table: project
+            bundle_type_column: type_id
