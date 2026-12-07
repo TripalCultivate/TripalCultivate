@@ -360,7 +360,7 @@ class SetupModuleService {
 
     // Automatically apply both layouts.
     $controller = new TripalEntityUILayoutController();
-    // $controller->applyViewLayout($trial);
+    $controller->applyViewLayout($trial);
     $controller->applyFormLayout($trial);
 
     // Now modify the form display.
@@ -369,6 +369,10 @@ class SetupModuleService {
 
     // -- Set a number of properties to use the "Short Text" widget.
     $property_fields = [
+      'trial_breeding_program',
+      'trial_stage',
+      'trial_reps',
+      'trial_seedingrate',
       'trial_germcollection',
       'trial_site_locations',
       'trial_timepoints',
@@ -381,7 +385,7 @@ class SetupModuleService {
     }
 
     // -- Set a number of properties to be smaller with no format toolbar.
-    $property_fields = ['trial_objectives'];
+    $property_fields = ['trial_objectives', 'trial_seedsource', 'trial_checks'];
     foreach ($property_fields as $component_name) {
       $options = $display->getComponent($component_name);
       $options['settings']['filter_format'] = 'plain_text';

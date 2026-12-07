@@ -2,33 +2,41 @@ id: 'trpculttrial_layout'
 label: 'Trial Field Group'
 description: 'Fields setup for Tripal Content type - trial'
 layouts:
-  - tripal_entity_type: "trial"
+  - tripal_entity_type: 'trial'
     field_groups:
     - id: trial-section-meta
-      label: "Core Metadata"
+      label: 'Core Metadata'
       type: details
       open: true
       children:
         - trial_name
-        - trial_objectives
+        - trial_breeding_program
+        - trial_stage
+        - trial_breeder
         - trial_datacollector
+        - trial_objectives
     - id: trial-section-germplasm
-      label: "Germplasm"
+      label: 'Germplasm'
       type: details
       open: true
       children:
         - trial_organism
         - trial_germcollection
+        - trial_seedsource
+        - trial_checks
     - id: trial-section-design
-      label: "Trial Design"
+      label: 'Trial Design'
       type: details
       open: true
       children:
         - trial_site_locations
         - trial_timepoints
+        - trial_reps
+        - trial_seedingrate
         - trial_design
+        - trial_instructions
     - id: trial-section-notes
-      label: "Data Quality + Notes"
+      label: 'Data Quality + Notes'
       type: details
       open: true
       children:
@@ -36,18 +44,18 @@ layouts:
 ## -- Advanced Sidebar
     - id: author
       type: details_sidebar
-      label: "Authoring Information"
+      label: 'Authoring Information'
       children:
         - uid
         - created
     - id: url_paths
       type: details_sidebar
-      label: "URL Paths"
+      label: 'URL Paths'
       children:
         - path
     - id: meta
       type: details_sidebar
-      label: "Status"
+      label: 'Status'
       weight: -10
       children:
         - experiment_type

@@ -1864,7 +1864,7 @@ fields:
         content_type: 'trial'
         label: 'Name'
         type: 'chado_string_type_default'
-        description: 'The full name of the trial. Please see the recommendations above and be as conscise as possible while maintaining uniqueness.'
+        description: 'The full name of the trial. Be as conscise as possible while maintaining uniqueness within your breeding program.'
         cardinality: 1
         required: true
         storage_settings:
@@ -1938,7 +1938,7 @@ fields:
         content_type: 'trial'
         label: 'Breeding Program'
         type: 'chado_property_type_default'
-        description: 'The breeding program that this trial is part of (e.g. Red Spring Wheat).'
+        description: 'The breeding program that this trial is part of. If your program is not in the list, please contact the site curator to have it added.'
         cardinality: -1
         required: false
         storage_settings:
@@ -2114,7 +2114,7 @@ fields:
         content_type: 'trial'
         label: 'Seed Source'
         type: 'chado_property_type_default'
-        description: ''
+        description: 'Notes on where the seed should be obtained for the trial. Be as specific as possible. For multiple seed sources, click the "add another item" button and indicate which lines should be obtained from each source.'
         cardinality: -1
         required: false
         storage_settings:
@@ -2138,7 +2138,7 @@ fields:
         content_type: 'trial'
         label: 'Checks'
         type: 'chado_property_type_default'
-        description: ''
+        description: 'Indicate the lines which should be used as checks in this trial.'
         cardinality: -1
         required: false
         storage_settings:
@@ -2166,7 +2166,7 @@ fields:
         content_type: 'trial'
         label: 'Site Locations'
         type: 'chado_property_type_default'
-        description: 'Each location where the trial was carried out.'
+        description: 'Each location where the trial was carried out. Use the "Add another item" to indicate more than one growing location.'
         cardinality: -1
         required: false
         storage_settings:
@@ -2190,7 +2190,7 @@ fields:
         content_type: 'trial'
         label: 'Timepoints'
         type: 'chado_property_type_default'
-        description: 'The year and season that the trial was planted.'
+        description: 'The year and season that the trial was planted (e.g. Summer2026). Use the "Add another item" to indicate more than one growing season.'
         cardinality: -1
         required: false
         storage_settings:
@@ -2214,7 +2214,7 @@ fields:
         content_type: 'trial'
         label: 'Replicates'
         type: 'chado_property_type_default'
-        description: ''
+        description: 'The number of replicates per line per site-year included in the trial. Additional details can be recorded under "Trial Design".'
         cardinality: -1
         required: false
         storage_settings:
@@ -2234,35 +2234,35 @@ fields:
             default:
               region: 'content'
 
-    # -   name: 'trial_seedingrate'
-    #     content_type: 'trial'
-    #     label: 'Seeding Rate'
-    #     type: 'chado_property_type_default'
-    #     description: 'Include both the rate and the units. For trials with variable seeding rates, enter the target or standard rate here (if applicable) and provide additional details under Special Instructions.'
-    #     cardinality: -1
-    #     required: false
-    #     storage_settings:
-    #         storage_plugin_id: 'chado_storage'
-    #         storage_plugin_settings:
-    #             base_table: 'project'
-    #             prop_table: 'projectprop'
-    #     settings:
-    #         termIdSpace: ''
-    #         termAccession: ''
-    #     display:
-    #       view:
-    #         default:
-    #           region: 'content'
-    #           label: 'inline'
-    #       form:
-    #         default:
-    #           region: 'content'
+    -   name: 'trial_seedingrate'
+        content_type: 'trial'
+        label: 'Seeding Rate'
+        type: 'chado_property_type_default'
+        description: 'Include both the rate and the units. For trials with variable seeding rates, enter the target or standard rate here (if applicable) and provide additional details under Special Instructions.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'AFO'
+            termAccession: 'p3309'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'inline'
+          form:
+            default:
+              region: 'content'
 
     -   name: 'trial_design'
         content_type: 'trial'
         label: 'Trial Design'
         type: 'chado_property_type_default'
-        description: 'Describe the design of your trial.'
+        description: 'Describe the experimental design of your trial. For trials where disease screening is being done, also indicate the disease checks here.'
         cardinality: -1
         required: false
         storage_settings:
@@ -2282,26 +2282,26 @@ fields:
             default:
               region: 'content'
 
-    # -   name: 'trial_instructions'
-    #     content_type: 'trial'
-    #     label: 'Special Instructions'
-    #     type: 'chado_property_type_default'
-    #     description: 'Include any special instructions to the field crew regarding this trial.'
-    #     cardinality: -1
-    #     required: false
-    #     storage_settings:
-    #         storage_plugin_id: 'chado_storage'
-    #         storage_plugin_settings:
-    #             base_table: 'project'
-    #             prop_table: 'projectprop'
-    #     settings:
-    #         termIdSpace: ''
-    #         termAccession: ''
-    #     display:
-    #       view:
-    #         default:
-    #           region: 'content'
-    #           label: 'above'
-    #       form:
-    #         default:
-    #           region: 'content'
+    -   name: 'trial_instructions'
+        content_type: 'trial'
+        label: 'Special Instructions'
+        type: 'chado_property_type_default'
+        description: 'Include any special instructions to the field/lab crew(s) regarding this trial. For example, any details about variable seeding rates, or genetic markers to run.'
+        cardinality: -1
+        required: false
+        storage_settings:
+            storage_plugin_id: 'chado_storage'
+            storage_plugin_settings:
+                base_table: 'project'
+                prop_table: 'projectprop'
+        settings:
+            termIdSpace: 'AFO'
+            termAccession: 'p9583'
+        display:
+          view:
+            default:
+              region: 'content'
+              label: 'above'
+          form:
+            default:
+              region: 'content'

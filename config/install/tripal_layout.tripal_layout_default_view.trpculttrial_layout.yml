@@ -1,0 +1,69 @@
+id: 'trpculttrial_layout'
+label: 'Trial Field Group'
+description: 'Fields setup for Tripal Content type - trial'
+layouts:
+  - tripal_entity_type: 'trial'
+    hidden:
+      - 'uid'
+      - 'title'
+      - 'trial_name'
+      - 'experiment_type'
+    field_groups:
+      - id: 'trial_overview'
+        type: 'details'
+        label: 'Overview'
+        weight: 1
+        show_empty: false
+        open: true
+        children:
+          - 'trial_overview_table'
+          - 'trial_objectives'
+      - id: 'trial_germplasm'
+        type: 'details'
+        label: 'Germplasm'
+        weight: 2
+        show_empty: false
+        open: true
+        children:
+          - 'trial_organism'
+          - 'trial_germcollection'
+          - 'trial_seedsource'
+          - 'trial_checks'
+      - id: 'trial_design'
+        type: 'details'
+        label: 'Trial Design'
+        weight: 4
+        show_empty: false
+        open: true
+        children:
+        - 'trial_design_table'
+        - 'trial_design'
+      - id: 'trial_notes'
+        type: 'details'
+        label: 'Trial Notes + Instructions'
+        weight: 5
+        show_empty: false
+        open: true
+        children:
+          - 'trial_instructions'
+          - 'trial_description'
+      - id: 'trial_overview_table'
+        type: 'field_group_table'
+        label: "Details Table"
+        weight: 0
+        show_empty: false
+        children:
+          - 'trial_breeding_program'
+          - 'trial_stage'
+          - 'trial_breeder'
+          - 'trial_datacollector'
+      - id: 'trial_design_table'
+        type: 'field_group_table'
+        label: "Design Table"
+        weight: 0
+        show_empty: false
+        children:
+        - 'trial_site_locations'
+        - 'trial_timepoints'
+        - 'trial_reps'
+        - 'trial_seedingrate'

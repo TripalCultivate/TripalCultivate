@@ -53,11 +53,11 @@ content_types:
 
     -   label: Trial
         term: 'AGRO:00000370'
-        help_text: Use to describe a trial designed to evaluate performance of germplasm.
+        help_text: Use to describe a trial designed to evaluate performance or screen breeding material.
         category: Research Management
         id: trial
-        title_format: "[exp_name]"
-        url_format: "trial/[exp_name]"
+        title_format: "[trial_name]"
+        url_format: "trial/[trial_name]"
         settings:
             chado_base_table: project
             bundle_type_table: project

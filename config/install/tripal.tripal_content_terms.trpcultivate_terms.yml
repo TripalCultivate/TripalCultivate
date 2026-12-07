@@ -44,6 +44,10 @@ vocabularies:
         terms:
             -   id: 'AFO:p2063'
                 name: 'check'
+            -   id: 'AFO:p9583'
+                name: 'instructions'
+            -   id: 'AFO:p3309'
+                name: 'seed rate'
     -   name: 'OEPO'
         label: 'Ontology for Experimental Phenotypic Objects'
         url: https://agroportal.lirmm.fr/ontologies/OEPO
